@@ -1,7 +1,11 @@
 # The World in One Day — 5 December 2026
 
+[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/LewisZhang02/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/LewisZhang02/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+
 Entry for the make.fun contest **"Sum up 5 December's world news in one image"**
-(`news-image-20261205`). One 1024×1024 image summing up Saturday 5 December 2026:
+(`news-image-20261205`, https://make.fun/bounty/news-image-20261205). One 1024×1024 image summing up Saturday 5 December 2026:
 a Fujian tunnel inferno, hostages at Pakistan's Reko Diq mine, a US F-16 down over
 the Strait of Hormuz, US envoys racing to end the Ukraine war, Gaza's flooded tent
 cities, a fatal explosion at Russia's Sarov nuclear centre, and a global stock

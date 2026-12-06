@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — 5 December 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1024px; height:1024px; overflow:hidden; background:#0b1220; color:#eef2f8;
+         font-family:"Noto Sans","DejaVu Sans",sans-serif; }
+  .page { width:1024px; height:1024px; display:flex; flex-direction:column; }
+
+  /* ---------- masthead ---------- */
+  header { background:linear-gradient(180deg,#101c33,#0b1220); padding:16px 28px 10px; flex:none; border-bottom:3px solid #e8b33d; }
+  .kicker-top { display:flex; justify-content:space-between; align-items:baseline; }
+  .brand { font-size:15px; letter-spacing:4px; color:#e8b33d; font-weight:700; }
+  .edition { font-size:12px; letter-spacing:2px; color:#8fa3c4; }
+  h1 { font-size:44px; line-height:1.02; font-weight:900; letter-spacing:0.5px; margin-top:4px; }
+  h1 .date { color:#e8b33d; }
+  .standfirst { font-size:15.5px; color:#c3d0e6; margin-top:6px; }
+  .standfirst b { color:#fff; }
+
+  /* ---------- map ---------- */
+  .mapband { position:relative; height:154px; flex:none; background:radial-gradient(ellipse at 50% 40%, #16263f 0%, #0b1220 75%); }
+  .mapband canvas { position:absolute; inset:0; width:1024px; height:154px; }
+  .pin { position:absolute; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%;
+         background:#e8b33d; color:#101c33; font-weight:900; font-size:15px; display:flex; align-items:center; justify-content:center;
+         border:2px solid #fff3; box-shadow:0 0 0 5px #e8b33d33, 0 2px 8px #000a; }
+  .pin.red { background:#e0524d; color:#fff; box-shadow:0 0 0 5px #e0524d33, 0 2px 8px #000a; }
+  .maplabel { position:absolute; transform:translate(-50%,0); font-size:11px; letter-spacing:1px; color:#cfe0f7; text-shadow:0 1px 3px #000; white-space:nowrap; }
+
+  /* ---------- headline story ---------- */
+  .lead { display:flex; gap:18px; flex:none; margin:12px 20px 0; background:linear-gradient(90deg,#3a1414,#1a2138 55%);
+          border:1px solid #e0524d66; border-left:6px solid #e0524d; border-radius:10px; padding:10px 18px; }
+  .lead .num { font-size:56px; font-weight:900; color:#ff7a72; line-height:0.95; }
+  .lead .num small { display:block; font-size:13px; letter-spacing:2px; color:#ffb3ad; font-weight:700; }
+  .lead h2 { font-size:25px; line-height:1.12; font-weight:900; }
+  .lead p { font-size:14px; color:#d7e1f2; margin-top:5px; line-height:1.35; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:2px; padding:2px 8px; border-radius:4px; margin-bottom:6px; }
+  .tag.disaster { background:#e0524d; color:#fff; }
+  .badge { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
+           background:#e8b33d; color:#101c33; font-size:12px; font-weight:900; margin-right:6px; vertical-align:-4px; }
+  .badge.red { background:#e0524d; color:#fff; }
+
+  /* ---------- story grid ---------- */
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:10px 20px 0; flex:1; }
+  .card { background:#131e33; border:1px solid #ffffff14; border-top:4px solid #4d7dc9; border-radius:10px; padding:10px 13px; }
+  .card .icon { float:right; width:34px; height:34px; opacity:0.95; margin:-2px -2px 4px 8px; }
+  .card h3 { font-size:17.5px; line-height:1.15; font-weight:900; margin:4px 0 5px; }
+  .card p { font-size:12.8px; color:#c9d6ec; line-height:1.3; }
+  .card .stat { font-size:23px; font-weight:900; margin-top:5px; }
+  .card .stat small { font-size:12px; font-weight:700; color:#9db4d8; letter-spacing:1px; }
+  .tag.sec { background:#7a4dc9; color:#fff; } .card.sec { border-top-color:#7a4dc9; }
+  .tag.mil { background:#c96a2e; color:#fff; } .card.mil { border-top-color:#c96a2e; }
+  .tag.dip { background:#2e8fc9; color:#fff; } .card.dip { border-top-color:#2e8fc9; }
+  .tag.hum { background:#2ea36b; color:#fff; } .card.hum { border-top-color:#2ea36b; }
+  .tag.sci { background:#c92e7d; color:#fff; } .card.sci { border-top-color:#c92e7d; }
+  .tag.eco { background:#c9a02e; color:#101c33; } .card.eco { border-top-color:#c9a02e; }
+  .down { color:#ff7a72; } .up { color:#5fd68a; }
+
+  /* ---------- ticker & footer ---------- */
+  .ticker { margin:8px 20px 0; flex:none; background:#0e1830; border:1px solid #ffffff1a; border-radius:8px; padding:8px 14px;
+            font-size:14px; display:flex; gap:16px; align-items:center; white-space:nowrap; }
+  .ticker .lbl { color:#e8b33d; font-weight:900; letter-spacing:1.5px; font-size:11.5px; }
+  .also { margin:6px 20px 0; flex:none; font-size:13px; color:#aebfe0; line-height:1.4; }
+  .also b { color:#e8b33d; letter-spacing:1px; }
+  footer { margin-top:auto; flex:none; padding:6px 20px 10px; display:flex; justify-content:space-between; font-size:11px; color:#7186ab; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="kicker-top">
+      <div class="brand">THE WORLD IN ONE DAY</div>
+      <div class="edition">ONE IMAGE · ONE DAY · EVERY CONTINENT</div>
+    </div>
+    <h1>Saturday, <span class="date">5 December 2026</span></h1>
+    <p class="standfirst">A tunnel inferno in China, hostages at a Pakistani mine, a US jet down over Hormuz,
+      envoys racing to end the Ukraine war — and markets sliding on AI fears. <b>The day, in seven stories.</b></p>
+  </header>
+
+  <div class="mapband" id="mapband">
+    <canvas id="map" width="1024" height="154"></canvas>
+    <!-- pins injected by script -->
+  </div>
+
+  <section class="lead">
+    <div class="num">26<small>DEAD</small></div>
+    <div>
+      <span class="tag disaster"><span class="badge red">1</span>CHINA · DISASTER</span>
+      <h2>Truck fire turns Fujian expressway tunnel into a death trap</h2>
+      <p>A semi-trailer's tyres caught fire in the 2.4&nbsp;km Jikeng Tunnel on the Shenyang–Haikou Expressway
+        late Friday. Thick smoke trapped vehicles behind it; most of the 26 dead were bus passengers.
+        The driver survived and was detained. (Reuters · CCTV · Xinhua)</p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <article class="card sec">
+      <span class="tag sec"><span class="badge">2</span>PAKISTAN · SECURITY</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#b79af0" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Separatists seize hostages at Reko Diq mine</h3>
+      <p>Baloch militants rammed the Barrick copper-gold camp in Balochistan, killing at least 5 and taking
+        about 30 hostages — including Australians and South Africans. A rescue operation is under way.</p>
+      <div class="stat">~30 <small>HOSTAGES HELD</small></div>
+    </article>
+
+    <article class="card mil">
+      <span class="tag mil"><span class="badge">3</span>STRAIT OF HORMUZ · WAR</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#f0a35e" stroke-width="1.6"><path d="M21 3L10 14M21 3l-6.5.5L21 3zM10 14l-3.5 6L3 16.5 10 14zM21 3L8.5 8 5 4.5 21 3z"/></svg><h3>US F-16 down over Hormuz; pilot rescued by drone boat</h3>
+      <p>The jet went down near Oman on Friday. A Saronic Corsair drone boat picked up the pilot, who is in
+        good condition. Iran claims friendly fire; Washington is investigating a possible shoot-down.</p>
+      <div class="stat">1 <small>PILOT SAFE</small></div>
+    </article>
+
+    <article class="card dip">
+      <span class="tag dip"><span class="badge">4</span>UKRAINE · DIPLOMACY</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#7ec3ea" stroke-width="1.8"><path d="M4 20c6-1 12-6 13-13l2-3-1 5c3 0 4 1 4 1s-6 9-14 10l-4 0z"/><circle cx="15" cy="7" r="1" fill="#7ec3ea"/></svg><h3>Abu Dhabi talks end; US envoys head to Moscow and Dublin</h3>
+      <p>Trilateral US–Russia–Ukraine talks closed with no breakthrough, shifting the peace push to Putin
+        and Zelensky meetings — as Kyiv endured a third straight day of Russian daytime strikes.</p>
+      <div class="stat">3 <small>DAYS OF STRIKES ON KYIV</small></div>
+    </article>
+
+    <article class="card hum">
+      <span class="tag hum"><span class="badge">5</span>GAZA · HUMANITARIAN</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#6fd6a4" stroke-width="1.8"><path d="M2 10c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-1M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-1M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-1"/></svg><h3>Winter storm swamps Gaza's tent cities</h3>
+      <p>Days of heavy rain flooded some 20,000 tents and 67 displacement sites, hitting 4,902 families.
+        A five-year-old boy drowned; hospitals flooded as aid groups warn of disease in sewage-laced water.</p>
+      <div class="stat">20,000 <small>TENTS FLOODED</small></div>
+    </article>
+
+    <article class="card sci">
+      <span class="tag sci"><span class="badge">6</span>RUSSIA · NUCLEAR</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#f07ab0" stroke-width="1.6"><circle cx="12" cy="12" r="1.6" fill="#f07ab0"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg><h3>Explosion kills five at nuclear research centre</h3>
+      <p>Five people died in a blast at the Sarov nuclear weapons research and development centre, Russian
+        officials said — the day's deadliest industrial accident after the Fujian tunnel fire.</p>
+      <div class="stat">5 <small>DEAD AT SAROV</small></div>
+    </article>
+
+    <article class="card eco">
+      <span class="tag eco"><span class="badge">7</span>MARKETS · ECONOMY</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#f0cf6a" stroke-width="2"><path d="M3 5l6 6 4-4 6 7"/><path d="M19 9v5h-5"/></svg><h3>AI worries and weak US jobs sink stocks</h3>
+      <p>US employers cut 6,000 jobs in November. Nvidia-led tech losses dragged the S&amp;P 500 down 1.47%
+        and the Nasdaq 2.37%; Tokyo's Nikkei fell 2.7% as the sell-off went global.</p>
+      <div class="stat"><span class="down">−1.47%</span> <small>S&amp;P 500 CLOSE</small></div>
+    </article>
+  </div>
+
+  <div class="ticker">
+    <span class="lbl">MARKETS · 5 DEC CLOSE</span>
+    <span>S&amp;P 500 <b>7,297</b> <span class="down">▼1.47%</span></span>
+    <span>Nasdaq <span class="down">▼2.37%</span></span>
+    <span>Nikkei <span class="down">▼2.70%</span></span>
+    <span>FTSE 100 <span class="up">▲0.46%</span></span>
+    <span>Brent $91.63 <span class="down">▼1.41%</span></span>
+    <span>Gold $3,783 <span class="up">▲0.33%</span></span>
+  </div>
+
+  <p class="also"><b>ALSO TODAY</b> &nbsp;Hong Kong: three relatives sentenced to life for the murder of model Abby Choi ·
+    Indonesia: Papua unrest death toll reaches 62 · Cuba condemns leaflet-dropping plane over Havana ·
+    Washington: ex-adviser John Bolton sentenced to six months over classified documents.</p>
+
+  <footer>
+    <span>Events of Saturday 5 December 2026, as first reported that day (any time zone).</span>
+    <span>Sources: Reuters · CNN · WSJ · Xinhua/CCTV · AP</span>
+  </footer>
+</div>
+
+<script>
+// ---- dot-matrix world map: land spans per latitude row (lon degrees, 3 deg per dot) ----
+// Rows run from lat 77.5 down in 2.5-degree steps; each row lists [lonStart, lonEnd] land spans.
+const LAND = [
+  [[-168,-140],[-125,-85],[-55,-20],[35,180]],
+  [[-165,-135],[-120,-80],[-55,-22],[30,180]],
+  [[-165,-130],[-115,-75],[-50,-25],[25,180]],
+  [[-160,-125],[-110,-65],[-48,-30],[5,180]],
+  [[-140,-120],[-105,-55],[-42,-32],[-8,2],[0,180]],
+  [[-125,-115],[-100,-50],[-8,2],[2,165]],
+  [[-124,-66],[-6,3],[3,140]],
+  [[-124,-70],[-9,3],[3,45],[48,130],[130,142]],
+  [[-120,-75],[-9,36],[44,122],[129,140]],
+  [[-117,-81],[-10,32],[35,60],[61,122]],
+  [[-110,-80],[-17,33],[35,60],[68,97],[100,122]],
+  [[-105,-87],[-17,38],[72,88],[92,108]],
+  [[-92,-77],[-17,43],[72,80],[92,107]],
+  [[-83,-77],[-16,48],[77,80],[98,119]],
+  [[-80,-62],[-10,48],[100,120],[130,150]],
+  [[-79,-50],[-9,42],[100,120],[131,147]],
+  [[-81,-35],[12,40],[105,120],[131,150]],
+  [[-77,-35],[13,40],[115,120],[132,150]],
+  [[-75,-40],[12,40],[113,150]],
+  [[-70,-40],[12,36],[113,153]],
+  [[-65,-48],[13,33],[113,153]],
+  [[-65,-52],[17,32],[115,153]],
+  [[-65,-57],[18,27],[140,150]],
+  [[-73,-65],[172,178]],
+  [[-73,-67],[167,174]],
+  [[-73,-68]],
+];
+const W = 1024, H = 154, LAT_TOP = 77.5, ROW_H = 5, COL_W = 3;
+const ctx = document.getElementById('map').getContext('2d');
+ctx.fillStyle = '#3a5a8f';
+const dotR = 1.9;
+LAND.forEach((spans, r) => {
+  const lat = LAT_TOP - r * ROW_H;
+  const y = (77.5 - lat) / (77.5 + 55) * H + 6;
+  for (const [a, b] of spans) {
+    for (let lon = a; lon <= b; lon += COL_W) {
+      const x = (lon + 180) / 360 * W;
+      ctx.beginPath();
+      ctx.arc(x, y, dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+});
+function xy(lon, lat) {
+  return [ (lon + 180) / 360 * W, (77.5 - lat) / (77.5 + 55) * H + 6 ];
+}
+const PINS = [
+  { n: 1, lon: 119,   lat: 26,   red: true,  label: 'FUJIAN',   dx: 36, dy: -5 },
+  { n: 2, lon: 62,    lat: 29,   label: 'REKO DIQ', dx: 40, dy: 2 },
+  { n: 3, lon: 56.5,  lat: 26.5, label: 'HORMUZ',   dx: -2, dy: 24 },
+  { n: 4, lon: 30.5,  lat: 50.4, label: 'KYIV',     dx: -32, dy: -6 },
+  { n: 5, lon: 34.3,  lat: 31.5, label: 'GAZA',     dx: -26, dy: 14 },
+  { n: 6, lon: 43.3,  lat: 54.9, label: 'SAROV',    dx: 34, dy: -8 },
+  { n: 7, lon: -74,   lat: 40.7, label: 'NEW YORK', dx: 0, dy: 18 },
+];
+const band = document.getElementById('mapband');
+for (const p of PINS) {
+  const [x, y] = xy(p.lon, p.lat);
+  const d = document.createElement('div');
+  d.className = 'pin' + (p.red ? ' red' : '');
+  d.style.left = x + 'px'; d.style.top = y + 'px';
+  d.textContent = p.n;
+  band.appendChild(d);
+  const l = document.createElement('div');
+  l.className = 'maplabel';
+  l.style.left = (x + p.dx) + 'px'; l.style.top = (y + p.dy) + 'px';
+  l.textContent = p.label;
+  band.appendChild(l);
+}
+</script>
+</body>
+</html>
